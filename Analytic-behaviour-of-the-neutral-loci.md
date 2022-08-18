@@ -1,78 +1,100 @@
 A locus in the AEGIS genome without a phenotypic (i.e. reproduction or survival) effect is referred to as _neutral_. As these loci are not affected by selection on survival or reproduction rates, their evolution over time is relatively easy to model analytically, especially in the asexual case, and provides some useful predictions about the behaviour of the model over time.
 
-Unlike with survival and reproduction loci, the _sum_ over the bits in a neutral locus has no phenotypic effect; as a            result, in the absence of linkage, the evolution of each bit in the locus can be assumed to evolve independently.
+Unlike with survival and reproduction loci, the _sum_ over the bits in a neutral locus has no phenotypic effect; as a result, in the absence of linkage, the evolution of each bit in the locus can be assumed to evolve independently.
 
-Let 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\mu" target="_blank"><img src="https://latex.codecogs.com/png.latex?\inline&space;\mu" title="\mu" /></a>
- denote the rate of negative (
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;1\rightarrow&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;1\rightarrow&space;0" title="1\rightarrow 0" /></a>
-) mutations and 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\nu" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;\nu" title="\nu" /></a>
- the ratio of positive to negative mutations. The rate of positive (
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;0\rightarrow&space;1" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;0\rightarrow&space;1" title="0\rightarrow 1" /></a>
-) mutations is then given by 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\mu&space;\cdot&space;\nu" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;\mu&space;\cdot&space;\nu" title="\mu \cdot \nu" /></a>
-. These transition probabilities are memoryless: conditional on the state of the bit, the probability of a transition is independent of its past states. The evolution of each bit in the neutral locus can therefore be modelled as a two-state discrete-time Markov chain, with transition matrix
+Let $\mu$ denote the rate of negative $(1\rightarrow 0)$ mutations and $\nu$ the ratio of positive to negative mutations. The rate of positive $(0\rightarrow 1)$ mutations is then given by $\mu \nu$. These transition probabilities are memoryless: conditional on the state of the bit, the probability of a transition is independent of its past states. The evolution of each bit in the neutral locus can therefore be modelled as a two-state discrete-time Markov chain, with transition matrix
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=A&space;=&space;\begin{bmatrix}&space;1-\beta&space;&&space;\beta&space;\\&space;\alpha&space;&&space;1-\alpha\end{bmatrix}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?A&space;=&space;\begin{bmatrix}&space;1-\beta&space;&&space;\beta&space;\\&space;\alpha&space;&&space;1-\alpha\end{bmatrix}" title="A = \begin{bmatrix} 1-\beta & \beta \\ \alpha & 1-\alpha\end{bmatrix}" /></a>
+$$A = \begin{bmatrix}
+1-\beta & \beta \\
+\alpha & 1-\alpha
+\end{bmatrix}$$
 
-where 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\alpha&space;=&space;\mu" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;\alpha&space;=&space;\mu" title="\alpha = \mu" /></a>
-, 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\beta&space;=&space;\mu\nu" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;\beta&space;=&space;\mu\nu" title="\beta = \mu\nu" /></a>
-, the first row and column indicate state _0_ and the second row and column indicate state _1_. At generation _k_, the state distribution of the Markov chain is therefore given by
+where $\alpha = \mu$, $\beta = \mu\nu$, the first row and column indicate state $0$ and the second row and column indicate state $1$. At generation $k$, the state distribution of the Markov chain is therefore given by
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\varphi_k&space;=&space;\varphi_0&space;\cdot&space;A^k&space;=&space;\varphi_0&space;\cdot&space;\left(\frac{1}{\alpha&plus;\beta}&space;\begin{bmatrix}&space;\alpha&space;&&space;\beta&space;\\&space;\alpha&space;&&space;\beta&space;\end{bmatrix}&space;&plus;&space;\frac{(1-\alpha-\beta)^k}{\alpha&plus;\beta}&space;\begin{bmatrix}&space;\beta&space;&&space;-\beta&space;\\&space;-\alpha&space;&&space;\alpha&space;\end{bmatrix}\right)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\varphi_k&space;=&space;\varphi_0&space;\cdot&space;A^k&space;=&space;\varphi_0&space;\cdot&space;\left(\frac{1}{\alpha&plus;\beta}&space;\begin{bmatrix}&space;\alpha&space;&&space;\beta&space;\\&space;\alpha&space;&&space;\beta&space;\end{bmatrix}&space;&plus;&space;\frac{(1-\alpha-\beta)^k}{\alpha&plus;\beta}&space;\begin{bmatrix}&space;\beta&space;&&space;-\beta&space;\\&space;-\alpha&space;&&space;\alpha&space;\end{bmatrix}\right)" title="\varphi_k = \varphi_0 \cdot A^k = \varphi_0 \cdot \left(\frac{1}{\alpha+\beta} \begin{bmatrix} \alpha & \beta \\ \alpha & \beta \end{bmatrix} + \frac{(1-\alpha-\beta)^k}{\alpha+\beta} \begin{bmatrix} \beta & -\beta \\ -\alpha & \alpha \end{bmatrix}\right)" /></a>
+$$
+\varphi_k = \varphi_0 \cdot A^k = \varphi_0 \cdot \left(\frac{1}{\alpha+\beta}
+\begin{bmatrix}
+\alpha & \beta \\
+\alpha & \beta 
+\end{bmatrix} + \frac{(1-\alpha-\beta)^k}{\alpha+\beta} 
+\begin{bmatrix}
+\beta & -\beta \\
+-\alpha & \alpha 
+\end{bmatrix}\right)
+$$
 
-where 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\varphi_0&space;=&space;\begin{bmatrix}1-p_0&space;&&space;p_0\end{bmatrix}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;\varphi_0&space;=&space;\begin{bmatrix}1-p_0&space;&&space;p_0\end{bmatrix}" title="\varphi_0 = \begin{bmatrix}1-p_0 & p_0\end{bmatrix}" /></a>
- with 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;p_0&space;\in&space;[0,1]" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;p_0&space;\in&space;[0,1]" title="p_0 \in [0,1]" /></a>
- is the initial state distribution. After many generations of mutation, the second term within the parentheses tends towards zero, and the Markov chain approaches its limiting distribution:
+where $\varphi_0 = \begin{bmatrix}1-p_0 & p_0\end{bmatrix}$ with $p_0 \in [0,1]$ is the initial state distribution. After many generations of mutation, the second term within the parentheses tends towards zero, and the Markov chain approaches its limiting distribution:
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\zeta&space;=&space;\begin{bmatrix}\frac{\alpha}{\alpha&plus;\beta},\frac{\beta}{\alpha&plus;\beta}\end{bmatrix}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\zeta&space;=&space;\begin{bmatrix}\frac{\alpha}{\alpha&plus;\beta},\frac{\beta}{\alpha&plus;\beta}\end{bmatrix}" title="\zeta = \begin{bmatrix}\frac{\alpha}{\alpha+\beta},\frac{\beta}{\alpha+\beta}\end{bmatrix}" /></a>
+$$\zeta = 
+\begin{bmatrix}\frac{\alpha}{\alpha+\beta},\frac{\beta}{\alpha+\beta}
+\end{bmatrix}
+$$
 
 As a result, the expected value of the bits in a neutral locus converges over time to 
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\mathcal{N}&space;=&space;E(\text{bit&space;value})&space;=&space;0&space;\cdot&space;\frac{\alpha}{\alpha&plus;\beta}&space;&plus;&space;1&space;\cdot&space;\frac{\beta}{\alpha&plus;\beta}&space;=&space;\frac{\beta}{\alpha&plus;\beta}&space;=&space;\frac{\mu\nu}{\mu&plus;\mu\nu}&space;=&space;\frac{\nu}{1&plus;\nu}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mathcal{N}&space;=&space;E(\text{bit&space;value})&space;=&space;0&space;\cdot&space;\frac{\alpha}{\alpha&plus;\beta}&space;&plus;&space;1&space;\cdot&space;\frac{\beta}{\alpha&plus;\beta}&space;=&space;\frac{\beta}{\alpha&plus;\beta}&space;=&space;\frac{\mu\nu}{\mu&plus;\mu\nu}&space;=&space;\frac{\nu}{1&plus;\nu}" title="\mathcal{N} = E(\text{bit value}) = 0 \cdot \frac{\alpha}{\alpha+\beta} + 1 \cdot \frac{\beta}{\alpha+\beta} = \frac{\beta}{\alpha+\beta} = \frac{\mu\nu}{\mu+\mu\nu} = \frac{\nu}{1+\nu}" /></a>
+$$\mathcal{N} = \mathop{\mathbb{E}}[\text{bit value}] = 0 \cdot \frac{\alpha}{\alpha+\beta} + 1 \cdot \frac{\beta}{\alpha+\beta} = \frac{\beta}{\alpha+\beta} = \frac{\mu\nu}{\mu+\mu\nu} = \frac{\nu}{1+\nu}$$
 
 The equilibrium mean value of neutral loci, therefore, is independent of the mutation rate, and depends only on the ratio between positive and negative mutations.
 
-We can go further and calculate the degree to which the average value 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;p_k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;p_k" title="p_k" /></a>
- of the neutral locus at any generation _k_ deviates from this equilibrium value 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\mathcal{N}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;\mathcal{N}" title="\mathcal{N}" /></a>
- (we use the notation 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\begin{bmatrix}x&space;&&space;y\end{bmatrix}_1&space;=&space;y" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;\begin{bmatrix}x&space;&&space;y\end{bmatrix}_1&space;=&space;y" title="\begin{bmatrix}x & y\end{bmatrix}_1 = y" /></a>
- ):
+We can go further and calculate the degree to which the average value $p_k$ of the neutral locus at any generation $k$ deviates from this equilibrium value $\mathcal{N}$ (we use the notation $\begin{bmatrix}x & y\end{bmatrix}_1 = y$):
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\begin{align*}&space;p_k&space;&&space;=&space;\left(\varphi_k\right)_1&space;=&space;\left(\varphi_0&space;\cdot&space;\left(\frac{1}{\alpha&plus;\beta}&space;\begin{bmatrix}\alpha&space;&&space;\beta&space;\\&space;\alpha&space;&&space;\beta\end{bmatrix}&plus;&space;\frac{(1-\alpha-\beta)^k}{\alpha&plus;\beta}\begin{bmatrix}\beta&space;&&space;-\beta&space;\\-\alpha&space;&&space;\alpha\end{bmatrix}\right)\right)_1&space;\\[1.5ex]&space;&&space;=&space;\left(\frac{1}{\alpha&plus;\beta}\cdot\begin{bmatrix}1-p_0&space;&&space;p_0\end{bmatrix}&space;\cdot&space;\begin{bmatrix}\alpha&space;&&space;\beta&space;\\\alpha&space;&&space;\beta\end{bmatrix}\right)_1&space;&plus;&space;\left(\frac{(1-\alpha-\beta)^k}{\alpha&plus;\beta}\cdot\begin{bmatrix}1-p_0&space;&&space;p_0\end{bmatrix}&space;\cdot&space;\begin{bmatrix}\beta&space;&&space;-\beta&space;\\-\alpha&space;&&space;\alpha\end{bmatrix}\right)_1&space;\\[1.5ex]&space;&&space;=&space;\left(\frac{1}{\alpha&plus;\beta}\cdot\begin{bmatrix}\alpha&space;&&space;\beta\end{bmatrix}\right)_1&space;&plus;&space;\left(\frac{(1-\alpha-\beta)^k}{\alpha&plus;\beta}\cdot\begin{bmatrix}(1-p_0)\beta-p_0\alpha&space;&&space;p_0\alpha&space;-&space;(1-p_0)\beta\end{bmatrix}&space;\right)_1&space;\\[1.5ex]&space;&&space;=&space;\frac{\beta}{\alpha&space;&plus;&space;\beta}&space;&plus;&space;\frac{(1-\alpha-\beta)^k&space;\cdot(p_0\alpha&space;-&space;(1-p_0)\beta)}{\alpha&space;&plus;&space;\beta}&space;\end{align*}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\begin{align*}&space;p_k&space;&&space;=&space;\left(\varphi_k\right)_1&space;=&space;\left(\varphi_0&space;\cdot&space;\left(\frac{1}{\alpha&plus;\beta}&space;\begin{bmatrix}\alpha&space;&&space;\beta&space;\\&space;\alpha&space;&&space;\beta\end{bmatrix}&plus;&space;\frac{(1-\alpha-\beta)^k}{\alpha&plus;\beta}\begin{bmatrix}\beta&space;&&space;-\beta&space;\\-\alpha&space;&&space;\alpha\end{bmatrix}\right)\right)_1&space;\\[1.5ex]&space;&&space;=&space;\left(\frac{1}{\alpha&plus;\beta}\cdot\begin{bmatrix}1-p_0&space;&&space;p_0\end{bmatrix}&space;\cdot&space;\begin{bmatrix}\alpha&space;&&space;\beta&space;\\\alpha&space;&&space;\beta\end{bmatrix}\right)_1&space;&plus;&space;\left(\frac{(1-\alpha-\beta)^k}{\alpha&plus;\beta}\cdot\begin{bmatrix}1-p_0&space;&&space;p_0\end{bmatrix}&space;\cdot&space;\begin{bmatrix}\beta&space;&&space;-\beta&space;\\-\alpha&space;&&space;\alpha\end{bmatrix}\right)_1&space;\\[1.5ex]&space;&&space;=&space;\left(\frac{1}{\alpha&plus;\beta}\cdot\begin{bmatrix}\alpha&space;&&space;\beta\end{bmatrix}\right)_1&space;&plus;&space;\left(\frac{(1-\alpha-\beta)^k}{\alpha&plus;\beta}\cdot\begin{bmatrix}(1-p_0)\beta-p_0\alpha&space;&&space;p_0\alpha&space;-&space;(1-p_0)\beta\end{bmatrix}&space;\right)_1&space;\\[1.5ex]&space;&&space;=&space;\frac{\beta}{\alpha&space;&plus;&space;\beta}&space;&plus;&space;\frac{(1-\alpha-\beta)^k&space;\cdot(p_0\alpha&space;-&space;(1-p_0)\beta)}{\alpha&space;&plus;&space;\beta}&space;\end{align*}" title="\begin{align*} p_k & = \left(\varphi_k\right)_1 = \left(\varphi_0 \cdot \left(\frac{1}{\alpha+\beta} \begin{bmatrix}\alpha & \beta \\ \alpha & \beta\end{bmatrix}+ \frac{(1-\alpha-\beta)^k}{\alpha+\beta}\begin{bmatrix}\beta & -\beta \\-\alpha & \alpha\end{bmatrix}\right)\right)_1 \\[1.5ex] & = \left(\frac{1}{\alpha+\beta}\cdot\begin{bmatrix}1-p_0 & p_0\end{bmatrix} \cdot \begin{bmatrix}\alpha & \beta \\\alpha & \beta\end{bmatrix}\right)_1 + \left(\frac{(1-\alpha-\beta)^k}{\alpha+\beta}\cdot\begin{bmatrix}1-p_0 & p_0\end{bmatrix} \cdot \begin{bmatrix}\beta & -\beta \\-\alpha & \alpha\end{bmatrix}\right)_1 \\[1.5ex] & = \left(\frac{1}{\alpha+\beta}\cdot\begin{bmatrix}\alpha & \beta\end{bmatrix}\right)_1 + \left(\frac{(1-\alpha-\beta)^k}{\alpha+\beta}\cdot\begin{bmatrix}(1-p_0)\beta-p_0\alpha & p_0\alpha - (1-p_0)\beta\end{bmatrix} \right)_1 \\[1.5ex] & = \frac{\beta}{\alpha + \beta} + \frac{(1-\alpha-\beta)^k \cdot(p_0\alpha - (1-p_0)\beta)}{\alpha + \beta} \end{align*}" /></a>
+$$
+\begin{align*} 
+p_k & 
+= \left(\varphi_k\right)_1 = \left(\varphi_0 \cdot \left(\frac{1}{\alpha+\beta} 
+\begin{bmatrix}
+\alpha & \beta \\
+\alpha & \beta
+\end{bmatrix}
++\frac{(1-\alpha-\beta)^k}{\alpha+\beta}
+\begin{bmatrix}
+\beta & -\beta \\
+-\alpha & \alpha
+\end{bmatrix}\right)\right)_1 \\\ &
+= \left(\frac{1}{\alpha+\beta}\cdot
+\begin{bmatrix}1-p_0 & p_0
+\end{bmatrix} \cdot 
+\begin{bmatrix}
+\alpha & \beta \\ 
+\alpha & \beta
+\end{bmatrix}\right)_1 + \left(\frac{(1-\alpha-\beta)^k}{\alpha+\beta}\cdot
+\begin{bmatrix}
+1-p_0 & p_0
+\end{bmatrix} \cdot 
+\begin{bmatrix}\beta & -\beta \\
+-\alpha & \alpha
+\end{bmatrix}\right)_1 \\\ &
+= \left(\frac{1}{\alpha+\beta}\cdot
+\begin{bmatrix}\alpha & \beta
+\end{bmatrix}\right)_1 + \left(\frac{(1-\alpha-\beta)^k}{\alpha+\beta}\cdot
+\begin{bmatrix}(1-p_0)\beta-p_0\alpha & p_0\alpha - (1-p_0)\beta
+\end{bmatrix} \right)_1 \\\ &
+= \frac{\beta}{\alpha + \beta} + \frac{(1-\alpha-\beta)^k \cdot(p_0\alpha - (1-p_0)\beta)}{\alpha + \beta} 
+\end{align*}
+$$
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\begin{align*}&space;\Rightarrow&space;|p_k&space;-&space;\mathcal{N}|&space;&&space;=&space;\left|\frac{\beta}{\alpha&space;&plus;&space;\beta}&space;&plus;&space;\frac{(1-\alpha-\beta)^k&space;\cdot(p_0\alpha&space;-&space;(1-p_0)\beta)}{\alpha&space;&plus;&space;\beta}&space;-&space;\frac{\beta}{\alpha&space;&plus;&space;\beta}\right|\\[1.5ex]&space;&&space;=&space;\left|\frac{(1-\alpha-\beta)^k&space;\cdot(p_0\alpha&space;-&space;(1-p_0)\beta)}{\alpha&space;&plus;&space;\beta}\right|&space;=&space;\frac{1}{\alpha&plus;\beta}\left|(1-\alpha-\beta)^k&space;\cdot(p_0\alpha&space;-&space;(1-p_0)\beta)\right|\\[1.5ex]&space;&&space;=&space;\frac{1}{\alpha&space;&plus;&space;\beta}&space;\cdot&space;\left|1&space;-&space;\alpha&space;-&space;\beta\right|^k&space;\cdot&space;\left|p_0(\alpha&plus;\beta)&space;-&space;\beta\right|\\[1.5ex]&space;&&space;=&space;\frac{1}{\mu&space;&plus;&space;\mu\nu}&space;\cdot&space;\left|1&space;-&space;\mu&space;-&space;\mu\nu\right|^k&space;\cdot&space;\left|p_0(\mu&plus;\mu\nu)&space;-&space;\mu\nu\right|\\[1.5ex]&space;&&space;=&space;\frac{1}{1&space;&plus;&space;\nu}&space;\cdot&space;\left|1&space;-&space;\mu(1&plus;\nu)\right|^k&space;\cdot&space;\left|p_0(1&plus;\nu)&space;-&space;\nu\right|\\&space;\end{align*}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\begin{align*}&space;\Rightarrow&space;|p_k&space;-&space;\mathcal{N}|&space;&&space;=&space;\left|\frac{\beta}{\alpha&space;&plus;&space;\beta}&space;&plus;&space;\frac{(1-\alpha-\beta)^k&space;\cdot(p_0\alpha&space;-&space;(1-p_0)\beta)}{\alpha&space;&plus;&space;\beta}&space;-&space;\frac{\beta}{\alpha&space;&plus;&space;\beta}\right|\\[1.5ex]&space;&&space;=&space;\left|\frac{(1-\alpha-\beta)^k&space;\cdot(p_0\alpha&space;-&space;(1-p_0)\beta)}{\alpha&space;&plus;&space;\beta}\right|&space;=&space;\frac{1}{\alpha&plus;\beta}\left|(1-\alpha-\beta)^k&space;\cdot(p_0\alpha&space;-&space;(1-p_0)\beta)\right|\\[1.5ex]&space;&&space;=&space;\frac{1}{\alpha&space;&plus;&space;\beta}&space;\cdot&space;\left|1&space;-&space;\alpha&space;-&space;\beta\right|^k&space;\cdot&space;\left|p_0(\alpha&plus;\beta)&space;-&space;\beta\right|\\[1.5ex]&space;&&space;=&space;\frac{1}{\mu&space;&plus;&space;\mu\nu}&space;\cdot&space;\left|1&space;-&space;\mu&space;-&space;\mu\nu\right|^k&space;\cdot&space;\left|p_0(\mu&plus;\mu\nu)&space;-&space;\mu\nu\right|\\[1.5ex]&space;&&space;=&space;\frac{1}{1&space;&plus;&space;\nu}&space;\cdot&space;\left|1&space;-&space;\mu(1&plus;\nu)\right|^k&space;\cdot&space;\left|p_0(1&plus;\nu)&space;-&space;\nu\right|\\&space;\end{align*}" title="\begin{align*} \Rightarrow |p_k - \mathcal{N}| & = \left|\frac{\beta}{\alpha + \beta} + \frac{(1-\alpha-\beta)^k \cdot(p_0\alpha - (1-p_0)\beta)}{\alpha + \beta} - \frac{\beta}{\alpha + \beta}\right|\\[1.5ex] & = \left|\frac{(1-\alpha-\beta)^k \cdot(p_0\alpha - (1-p_0)\beta)}{\alpha + \beta}\right| = \frac{1}{\alpha+\beta}\left|(1-\alpha-\beta)^k \cdot(p_0\alpha - (1-p_0)\beta)\right|\\[1.5ex] & = \frac{1}{\alpha + \beta} \cdot \left|1 - \alpha - \beta\right|^k \cdot \left|p_0(\alpha+\beta) - \beta\right|\\[1.5ex] & = \frac{1}{\mu + \mu\nu} \cdot \left|1 - \mu - \mu\nu\right|^k \cdot \left|p_0(\mu+\mu\nu) - \mu\nu\right|\\[1.5ex] & = \frac{1}{1 + \nu} \cdot \left|1 - \mu(1+\nu)\right|^k \cdot \left|p_0(1+\nu) - \nu\right|\\ \end{align*}" /></a>
+$$
+\begin{align*}
+\Rightarrow |p_k - \mathcal{N}| & = \left|\frac{\beta}{\alpha + \beta} + \frac{(1-\alpha-\beta)^k \cdot(p_0\alpha - (1-p_0)\beta)}{\alpha + \beta} - \frac{\beta}{\alpha + \beta}\right|\\\ &
+= \left|\frac{(1-\alpha-\beta)^k \cdot(p_0\alpha - (1-p_0)\beta)}{\alpha + \beta}\right| \\\ &
+= \frac{1}{\alpha+\beta}\left|(1-\alpha-\beta)^k \cdot(p_0\alpha - (1-p_0)\beta)\right|\\\ &
+= \frac{1}{\alpha + \beta} \cdot \left|1 - \alpha - \beta\right|^k \cdot \left|p_0(\alpha+\beta) - \beta\right|\\\ &
+= \frac{1}{\mu + \mu\nu} \cdot \left|1 - \mu - \mu\nu\right|^k \cdot \left|p_0(\mu+\mu\nu) - \mu\nu\right|\\\ &
+= \frac{1}{1 + \nu} \cdot \left|1 - \mu(1+\nu)\right|^k \cdot \left|p_0(1+\nu) - \nu\right|\\ 
+\end{align*}
+$$
 
-For any deviation 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\delta>0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;\delta>0" title="\delta>0" /></a>
- between 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;p_0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;p_0" title="p_0" /></a>
- and <a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\mathcal{N}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;\mathcal{N}" title="\mathcal{N}" /></a>
-, therefore, we can calculate the earliest generation _K_ for which 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;|p_k&space;-&space;\mathscr{N}|&space;<&space;\delta" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;|p_k&space;-&space;\mathscr{N}|&space;<&space;\delta" title="|p_k - \mathscr{N}| < \delta" /></a>
-:
+For any deviation $\delta>0$ between $p_0$ and $\mathcal{N}$, therefore, we can calculate the earliest generation $K$ for which $|p_k - \mathcal{N}| < \delta$:
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\begin{align*}&space;\frac{1}{1&space;&plus;&space;\nu}&space;\cdot&space;\left|1&space;-&space;\mu(1&plus;\nu)\right|^K&space;\cdot&space;\left|p_0(1&plus;\nu)&space;-&space;\nu\right|&space;<&space;\delta\\[1.5ex]&space;\Rightarrow&space;\left|1&space;-&space;\mu(1&plus;\nu)\right|^K&space;<&space;\delta&space;\frac{1&space;&plus;&space;\nu}{\left|p_0(1&plus;\nu)&space;-&space;\nu\right|}\\[1.5ex]&space;\Rightarrow&space;K&space;\cdot&space;\log(\left|1&space;-&space;\mu(1&plus;\nu)\right|)&space;<&space;\log\left(\delta&space;\frac{1&space;&plus;&space;\nu}{\left|p_0(1&plus;\nu)&space;-&space;\nu\right|}\right)\\[1.5ex]&space;\Rightarrow&space;K&space;>&space;\log\left(\delta&space;\frac{1&space;&plus;&space;\nu}{\left|p_0(1&plus;\nu)&space;-&space;\nu\right|}&space;-&space;\left|1&space;-&space;\mu(1&plus;\nu)\right|\right)&space;\end{align*}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\begin{align*}&space;\frac{1}{1&space;&plus;&space;\nu}&space;\cdot&space;\left|1&space;-&space;\mu(1&plus;\nu)\right|^K&space;\cdot&space;\left|p_0(1&plus;\nu)&space;-&space;\nu\right|&space;<&space;\delta\\[1.5ex]&space;\Rightarrow&space;\left|1&space;-&space;\mu(1&plus;\nu)\right|^K&space;<&space;\delta&space;\frac{1&space;&plus;&space;\nu}{\left|p_0(1&plus;\nu)&space;-&space;\nu\right|}\\[1.5ex]&space;\Rightarrow&space;K&space;\cdot&space;\log(\left|1&space;-&space;\mu(1&plus;\nu)\right|)&space;<&space;\log\left(\delta&space;\frac{1&space;&plus;&space;\nu}{\left|p_0(1&plus;\nu)&space;-&space;\nu\right|}\right)\\[1.5ex]&space;\Rightarrow&space;K&space;>&space;\log\left(\delta&space;\frac{1&space;&plus;&space;\nu}{\left|p_0(1&plus;\nu)&space;-&space;\nu\right|}&space;-&space;\left|1&space;-&space;\mu(1&plus;\nu)\right|\right)&space;\end{align*}" title="\begin{align*} \frac{1}{1 + \nu} \cdot \left|1 - \mu(1+\nu)\right|^K \cdot \left|p_0(1+\nu) - \nu\right| < \delta\\[1.5ex] \Rightarrow \left|1 - \mu(1+\nu)\right|^K < \delta \frac{1 + \nu}{\left|p_0(1+\nu) - \nu\right|}\\[1.5ex] \Rightarrow K \cdot \log(\left|1 - \mu(1+\nu)\right|) < \log\left(\delta \frac{1 + \nu}{\left|p_0(1+\nu) - \nu\right|}\right)\\[1.5ex] \Rightarrow K > \log\left(\delta \frac{1 + \nu}{\left|p_0(1+\nu) - \nu\right|} - \left|1 - \mu(1+\nu)\right|\right) \end{align*}" /></a>
+$$
+\begin{align*}
+ \frac{1}{1 + \nu} \cdot \left|1 - \mu(1+\nu)\right|^K \cdot \left|p_0(1+\nu) - \nu\right| & < \delta\\\
+ \left|1 - \mu(1+\nu)\right|^K & < \delta \frac{1 + \nu}{\left|p_0(1+\nu) - \nu\right|}\\\
+ K \cdot \log(\left|1 - \mu(1+\nu)\right|) & < \log\left(\delta \frac{1 + \nu}{\left|p_0(1+\nu) - \nu\right|}\right)\\\
+ K & > \log\left(\delta \frac{1 + \nu}{\left|p_0(1+\nu) - \nu\right|} - \left|1 - \mu(1+\nu)\right|\right) 
+\end{align*}
+$$
 
-Unlike the value of 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\mathcal{N}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mathcal{N}" title="\mathcal{N}" /></a>
- itself, therefore, the number of generations required for 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;p_k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;p_k" title="p_k" /></a>
- to converge to within a given distance of 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\mathcal{N}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mathcal{N}" title="\mathcal{N}" /></a>
- does depend on the mutation rate 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\mu" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu" title="\mu" /></a>
-, with higher values of 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\mu" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu" title="\mu" /></a>
- resulting in faster convergence times.
+Unlike the value of $\mathcal{N}$ itself, therefore, the number of generations required for $p_k$ to converge to within a given distance of $\mathcal{N}$ does depend on the mutation rate $\mu$, with higher values of $\mu$ resulting in faster convergence times.
 
-The above calculations provide an alternative method for specifying the number of stages in an AEGIS run: rather than explicitly specifying a total number of stages, one can specify the desired value of 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\inline&space;\delta" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\inline&space;\delta" title="\delta" /></a>
-, and the simulation will run until all individuals in the population are at least _K_ generations removed from the starting population, then stop. In principle, this provides a more reliable method for ensuring that the population has evolved to a sufficient state of equilibrium.
+The above calculations provide an alternative method for specifying the number of stages in an AEGIS run: rather than explicitly specifying a total number of stages, one can specify the desired value of $\delta$, and the simulation will run until all individuals in the population are at least $K$ generations removed from the starting population, then stop. In principle, this provides a more reliable method for ensuring that the population has evolved to a sufficient state of equilibrium.
