@@ -32,7 +32,7 @@ Default parameter values can be found [here](https://github.com/valenzano-lab/ae
 | RANDOM_SEED\_             | Number to initialize a pseudorandom number generator.                                    |
 | LOGGING_RATE\_            | The frequency of reporting the progress in the terminal.                                 |
 | PICKLE_RATE\_             | The frequency of saving a data package that can be used to initialize other simulations. |
-| SNAPSHOT_RATE\_           | The frequency of saving genomic and phenotypic data of the whole population.             |
+| SNAPSHOT_RATE\_           | The frequency of saving genomic, phenotypic and demographic data of the whole population.|
 | VISOR_RATE\_              | The frequency of saving data used for visualization.                                     |
 | POPGENSTATS_RATE\_        | The frequency of saving population genetic metrics.                                      |
 | POPGENSTATS_SAMPLE_SIZE\_ | Population sample size that is used to compute population genetic metrics.               |
